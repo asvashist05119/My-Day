@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Day">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>My Day</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2430;--mut:#6b7280;--acc:#2f6f5e;--line:#e5e3dc}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#eef0f3;--mut:#9aa3af;--acc:#5cc2a3;--line:#2b333f}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:480px;margin:auto}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}
+[hidden]{display:none!important}
+.primary{background:var(--acc);color:var(--bg);border-radius:12px;padding:14px;width:100%;font-weight:600}
+#home{min-height:85vh;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:22px}
+#hello{font-size:32px;font-weight:700}
+#today{color:var(--mut)}
+blockquote{background:var(--card);border-radius:18px;padding:30px 22px;font-size:22px;line-height:1.45;font-family:Georgia,serif}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.link{color:var(--acc);padding:8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;background:var(--card);border-radius:14px;padding:8px;margin:8px 0 18px}
+.grid span{font-size:12px;color:var(--mut)}
+.day{height:40px;border-radius:10px;position:relative}
+.day.today{border:1px solid var(--acc)}
+.day.sel{background:var(--acc);color:var(--bg)}
+.day.has:after{content:"";position:absolute;bottom:4px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:currentColor}
+h2{font-size:18px;margin-bottom:8px}
+.task{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px;margin-bottom:8px}
+.task input{width:26px;height:26px;flex:none;accent-color:var(--acc)}
+.task .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.task small{display:block;color:var(--mut)}
+.task.done .txt{text-decoration:line-through;opacity:.5}
+.task button{padding:6px}
+form{display:grid;gap:8px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:13px;color:var(--mut)}
+.check{display:flex;gap:8px;align-items:center;font-size:15px}
+.check input{width:20px;height:20px}
+#alert{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);background:var(--acc);color:var(--bg);padding:16px;border-radius:14px;z-index:5;text-align:left}
+</style>
+</head>
+<body>
+<button id="alert" hidden></button>
+
+<section id="home">
+  <button id="hello" title="Tap to change name"></button>
+  <p id="today"></p>
+  <blockquote id="quote"></blockquote>
+  <button class="primary" id="go">Plan my day →</button>
+  <small style="color:var(--mut)">Tap your name to change it</small>
+</section>
+
+<section id="planner" hidden>
+  <div class="row"><button class="link" id="back">← Home</button></div>
+  <div class="row">
+    <button class="link" id="prev" aria-label="Previous month">◀</button>
+    <strong id="month"></strong>
+    <button class="link" id="next" aria-label="Next month">▶</button>
+  </div>
+  <div class="grid" id="cal"></div>
+  <h2 id="seltitle"></h2>
+  <div id="list"></div>
+  <form id="form">
+    <input id="title" placeholder="Task, e.g. Call the bank" required maxlength="120">
+    <div class="two">
+      <label>Start<input type="time" id="start" required></label>
+      <label>End (optional)<input type="time" id="end"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="remind" checked> Add 5-minute reminder to iPhone Calendar</label>
+    <button class="primary" id="save">Add task</button>
+    <button type="button" class="link" id="cancel" hidden>Cancel editing</button>
+  </form>
+</section>
+
+<script src="quotes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
